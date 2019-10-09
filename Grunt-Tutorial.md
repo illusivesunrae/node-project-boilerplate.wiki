@@ -2,11 +2,11 @@
 
 This tutorial is intended to show how to incorporate the Grunt build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
-1. Installing grunt
-1. Adding a configuration file
-1. Creating a local development server
-1. Configuring the watch task
-1. Compiling and bundling code
+1. [Installing grunt](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#installing-grunt)
+1. [Adding a configuration file](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#adding-a-configuration-file)
+1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#creating-a-local-development-server)
+1. [Configuring the watch task](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-the-watch-task)
+1. [Compiling and bundling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#compiling-and-bundling-code)
 1. Minifying Code
 1. Adding a banner
 1. Setting up Sass
