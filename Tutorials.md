@@ -1,1 +1,0 @@
-To accompany this stark repo, we have created tutorials for setting up projects using webpack, Grunt, and Gulp.
