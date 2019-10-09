@@ -11,6 +11,8 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 1. Adding a banner
 1. Setting up Sass
 
+Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
+
 ## Installing Grunt
 
 Before you do anything else, you will need to install Grunt. To do this, run the following in your terminal:
