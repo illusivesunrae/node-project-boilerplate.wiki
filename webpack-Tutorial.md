@@ -1,4 +1,4 @@
-# Setting up a new repo with Grunt
+# Setting up a new repo with webpack
 
 This tutorial is intended to show how to incorporate the webpack build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
