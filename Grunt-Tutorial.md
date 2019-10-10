@@ -24,7 +24,7 @@ npm install --save-dev grunt
 
 ## Adding a configuration file
 
-Grunt uses a `gruntfile.js` or `gruntfile.coffee` configuration file to control the settings for the various tasks it runs. You can find the basic wrapper you will need to start below:
+Grunt uses a `gruntfile.js` or `gruntfile.coffee` configuration file in the project's root directory to control the settings for the various tasks it runs. You can find the basic wrapper you will need to start below:
 
 ```
 module.exports = function(grunt) {
