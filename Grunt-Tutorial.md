@@ -91,7 +91,7 @@ npm install --save-dev grunt-contrib-watch
 Again, we must enable the plugin within our `Gruntfile.js`.
 
 ```
-grunt.loadNpmTasks('grunt-contrib-connect');
+grunt.loadNpmTasks('grunt-contrib-watch');
 ```
 
 ### Add the task to the configuration file
