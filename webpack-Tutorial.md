@@ -2,15 +2,15 @@
 
 This tutorial is intended to show how to incorporate the webpack build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
-1. [Installing webpack]
-1. [Adding a configuration file]
-1. [Bundling code]
-1. [Compiling code]
-1. [Creating a local development server]
-1. [Minifying Code]
-1. [Adding a banner]
-1. [Configuring watch and build npm scripts]
-1. [webpack.config.js end-tutorial example]
+1. [Installing webpack](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#installing-webpack)
+1. [Adding a configuration file](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#adding-a-configuration-file)
+1. [Bundling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#bundling-code)
+1. [Compiling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#compiling-code)
+1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#creating-a-local-development-server)
+1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#minifying-code)
+1. [Adding a banner](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#adding-a-banner)
+1. [Configuring watch and build npm scripts](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#configuring-watch-and-build-npm-scripts)
+1. [webpack.config.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#webpackconfigjs-end-tutorial-example)
 
 Following this tutorial will help you create a repository similar to my [webpack project boilerplate](https://github.com/illusivesunrae/webpack-project-boilerplate/).
 
