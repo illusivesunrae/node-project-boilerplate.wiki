@@ -10,7 +10,7 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#minifying-code)
 1. [Adding a banner](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#adding-a-banner)
 1. [Configuring build and default tasks](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-build-and-default-tasks)
-1. Setting up Sass
+1. [Gruntfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#gruntfile.js-end-tutorial-example)
 
 Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
 
@@ -294,6 +294,7 @@ watch: {
       },
       files: ['src/**', 'dist/index.html'],
       tasks: [ 'rollup', 'usebanner:dist', 'connect' ]
+},
 ```
 
 ### Add the banner to the uglify task
@@ -314,4 +315,116 @@ uglify: {
 
 ## Configuring build and default tasks
 
-As you may have noticed, we are not currently referencing our `uglify` task anywhere. Minification is primarily performed for production-level code. As a result, we really only need to output this once our code is ready to be built.
+We are not currently referencing our `uglify` task anywhere. Minification is primarily performed for production-level code. As a result, we really only need to output this once our code is ready to be built. We can create a new `task` to control our `build` process. Below (and outside of) our `grunt.initiConfig()` function, we can register our new `build` task:
+
+```
+grunt.registerTask('build', ['rollup', 'uglify:dist', 'usebanner:dist']);
+```
+
+We have set up a `watch` task that can be used to run our server for local development, bundle our JS, and add the appropriate banner. Since this will be the task we use most often, we can set this as the `default` task, using a similar method.
+
+```
+grunt.registerTask('default', ['watch']);
+```
+
+### Add scripts to package.json
+
+We can now alias these tasks as `npm` scripts within our `package.json` file.
+
+```
+"scripts": {
+    "start": "grunt",
+    "build": "grunt build"
+  },
+```
+
+
+***
+
+## Gruntfile.js end-tutorial example
+
+Here's what our `gruntfile.js` looks like at the end of the tutorial:
+
+```
+module.exports = function(grunt) {
+  var babel = require('rollup-plugin-babel');
+
+  // Project configuration.
+  grunt.initConfig({
+    pkg: grunt.file.readJSON('package.json'),
+    banner: `/*! 
+  * <%= pkg.name %> - @version <%= pkg.version %>
+
+  * Copyright (C) 2018 The Trustees of Indiana University
+  * SPDX-License-Identifier: BSD-3-Clause
+*/\n`,
+    connect: {
+      server: {
+        options: {
+          port: 3000,
+          base: 'dist',
+          livereload: true,
+          keepalive: true
+        }
+      }
+    },
+    watch: {
+      options: {
+        atBegin: true
+      },
+      files: ['src/**', 'dist/index.html'],
+      tasks: [ 'rollup', 'usebanner:dist', 'connect' ]
+    },
+    rollup: {
+      options: {
+        plugins: [
+          babel({
+            exclude: './node_modules/**',
+            runtimeHelpers: true
+          })
+        ],
+        format: 'iife',
+        name: 'Component'
+      },
+      files: {
+        'dest': 'dist/main.js',
+        'src': 'src/index.js'
+      }
+    },
+    uglify: {
+      options: {
+        banner: `<%= banner %>`
+      },
+      dist: {
+        src: 'dist/main.js',
+        dest: 'dist/main.min.js'
+      }
+    },
+    usebanner: {
+      dist: {
+        options: {
+          position: 'top',
+          banner: `<%= banner %>`,
+          linebreak: true
+        },
+        files: {
+          src: [ 'dist/main.js' ]
+        }
+      }
+    }
+  });
+
+  // Load the plugins.
+  grunt.loadNpmTasks('grunt-banner');
+  grunt.loadNpmTasks('grunt-contrib-connect');
+  grunt.loadNpmTasks('grunt-contrib-uglify');
+  grunt.loadNpmTasks('grunt-contrib-watch');
+  grunt.loadNpmTasks('grunt-rollup');
+
+  // Default task(s).
+  grunt.registerTask('default', ['watch']);
+
+  grunt.registerTask('build', ['rollup', 'uglify:dist', 'usebanner:dist']);
+
+};
+```
