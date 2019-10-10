@@ -10,7 +10,7 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#minifying-code)
 1. [Adding a banner](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#adding-a-banner)
 1. [Configuring build and default tasks](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-build-and-default-tasks)
-1. [Gruntfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#gruntfilejs-end-tutorial-example)
+1. [gruntfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#gruntfilejs-end-tutorial-example)
 
 Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
 
@@ -48,7 +48,7 @@ npm install --save-dev grunt-contrib-connect
 
 ### Enable the plugin
 
-Next, we must enable the plugin within our `Gruntfile.js`. We do this by adding the following below (and outside of) our `grunt.initConfig` function:
+Next, we must enable the plugin within our `gruntfile.js`. We do this by adding the following below (and outside of) our `grunt.initConfig` function:
 
 ```
 grunt.loadNpmTasks('grunt-contrib-connect');
@@ -341,7 +341,7 @@ We can now alias these tasks as `npm` scripts within our `package.json` file.
 
 ***
 
-## Gruntfile.js end-tutorial example
+## gruntfile.js end-tutorial example
 
 Here's what our `gruntfile.js` looks like at the end of the tutorial:
 
