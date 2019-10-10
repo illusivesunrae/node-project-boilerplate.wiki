@@ -7,8 +7,9 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#creating-a-local-development-server)
 1. [Configuring the watch task](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-the-watch-task)
 1. [Compiling and bundling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#compiling-and-bundling-code)
-1. Minifying Code
-1. Adding a banner
+1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#minifying-code)
+1. [Adding a banner](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#adding-a-banner)
+1. [Configuring build and default tasks](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-build-and-default-tasks)
 1. Setting up Sass
 
 Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
@@ -153,7 +154,7 @@ rollup: {
 
 Here we are able to establish which files should be bundled, where they should be output to, what format they should be output as, and what namespace it should use.
 
-### Configuring Babel
+### Configure Babel
 
 To configure `Babel` we will need to add a `.babelrc` file to our project. This will establish the standards we want `Babel` to use:
 
@@ -201,3 +202,116 @@ watch: {
       tasks: [ 'rollup', 'connect' ]
 },
 ```
+
+## Minifying Code
+
+To minify our JavaScript bundle, we will use `uglify.js`.
+
+### Install the plugin
+
+```
+npm install --save-dev grunt-contrib-uglify
+```
+
+### Load the plugin
+
+```
+grunt.loadNpmTasks('grunt-contrib-uglify');
+```
+
+### Configure uglify
+
+In order to set up `uglify`, all we need to do is specify a source, and a destination. We have set up the example configuration below to use a specific `target` (in this case `dist`). `Targets` can be named anything (outside special keywords) and allow users to create multiple, separate tasks for a given task.
+
+```
+uglify: {
+      dist: {
+        src: 'dist/main.js',
+        dest: 'dist/main.min.js'
+      }
+},
+```
+
+## Adding a banner
+
+Banners are used to add information (such as version number, package name, license, etc.) to the top of file. Here we will be adding a banner to the top of our bundle and minified JS files.
+
+### Install the plugin
+
+```
+npm install --save-dev grunt-banner
+```
+
+### Load the plugin
+
+```
+grunt.loadNpmTasks('grunt-banner');
+```
+
+### Create the banner template
+
+We will use `grunt-banner` to add our banner to our bundled JS file; however, comments such as our banner are removed when a file is minified. We will add a new `option` to our `uglify` task to add the banner to our minified file. To prevent duplication, we will create a banner template for both tasks to reference.
+
+We will want to pull data from our `package.json` file, so we will add a means of doing so. Then, we will create our banner reference. We will place these just inside our `grunt.initConfig()` function as show below.
+
+```
+pkg: grunt.file.readJSON('package.json'),
+    banner: `/*! 
+  * <%= pkg.name %> - @version <%= pkg.version %>
+
+  * Copyright (C) 2018 The Trustees of Indiana University
+  * SPDX-License-Identifier: BSD-3-Clause
+*/\n`,
+```
+
+### Configure the usebanner task
+
+Like the `uglify` task, we will use `dist` as our `target`. We will then add options that determine where the banner should appear in the file, what to use for the banner, whether or not there should be a line break after the banner, and what files should receive the banner.
+
+```
+usebanner: {
+      dist: {
+        options: {
+          position: 'top',
+          banner: `<%= banner %>`,
+          linebreak: true
+        },
+        files: {
+          src: [ 'dist/main.js' ]
+        }
+      }
+}
+```
+
+### Add usebanner to our watch task
+
+Because the `usebanner` task is intended to be used on our bundled JS file, we will go ahead and add it to our `watch` task. The `rollup` task bundles the `src/index.js` file as `dist/main.js`. The `usebanner:dist` task adds the banner to the `dist/main.js` file. Therefore, the `rollup` task must be run before the `usebanner:dist` task, otherwise the `dist/main.js` file will not exist, or may be overwritten without the banner.
+
+```
+watch: {
+      options: {
+        atBegin: true
+      },
+      files: ['src/**', 'dist/index.html'],
+      tasks: [ 'rollup', 'usebanner:dist', 'connect' ]
+```
+
+### Add the banner to the uglify task
+
+We will now update the `uglify` task to use the banner template we created.
+
+```
+uglify: {
+      options: {
+        banner: `<%= banner %>`
+      },
+      dist: {
+        src: 'dist/main.js',
+        dest: 'dist/main.min.js'
+      }
+},
+```
+
+## Configuring build and default tasks
+
+As you may have noticed, we are not currently referencing our `uglify` task anywhere. Minification is primarily performed for production-level code. As a result, we really only need to output this once our code is ready to be built.
