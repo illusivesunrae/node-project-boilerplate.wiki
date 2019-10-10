@@ -10,7 +10,7 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#minifying-code)
 1. [Adding a banner](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#adding-a-banner)
 1. [Configuring build and default tasks](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-build-and-default-tasks)
-1. [Gruntfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#gruntfile.js-end-tutorial-example)
+1. [Gruntfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#configuring-build-and-default-tasks)
 
 Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
 
