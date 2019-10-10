@@ -315,7 +315,7 @@ uglify: {
 
 ## Configuring build and default tasks
 
-We are not currently referencing our `uglify` task anywhere. Minification is primarily performed for production-level code. As a result, we really only need to output this once our code is ready to be built. We can create a new `task` to control our `build` process. Below (and outside of) our `grunt.initiConfig()` function, we can register our new `build` task:
+We are not currently referencing our `uglify` task anywhere. Minification is primarily performed for production-level code. As a result, we really only need to output this once our code is ready to be built. We can create a new `task` to control our `build` process. Below (and outside of) our `grunt.initConfig()` function, we can register our new `build` task:
 
 ```
 grunt.registerTask('build', ['rollup', 'uglify:dist', 'usebanner:dist']);
