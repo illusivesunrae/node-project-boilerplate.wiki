@@ -3,7 +3,7 @@
 This tutorial is intended to show how to incorporate the Gulp build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
 1. [Installing Gulp](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#installing-gulp)
-1. [Adding the gulpfile.js]
+1. [Adding the gulpfile.js](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#adding-the-gulpjs-file)
 1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#creating-a-local-development-server)
 1. [Compiling and bundling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#compiling-and-bundling-code)
 1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#minifying-code)
