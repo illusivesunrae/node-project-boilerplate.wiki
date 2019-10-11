@@ -17,7 +17,7 @@ Following this tutorial will help you create a repository similar to my [Grunt p
 
 ## Getting started
 
-Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate).
+Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate#setup).
 
 ## Installing Grunt
 
