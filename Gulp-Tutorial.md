@@ -2,15 +2,14 @@
 
 This tutorial is intended to show how to incorporate the Gulp build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
-1. [Installing Gulp]
-1. [Adding a configuration file]
-1. [Creating a local development server]
-1. [Configuring the watch task]
-1. [Compiling and bundling code]
-1. [Minifying Code]
-1. [Adding a banner]
-1. [Configuring build and default tasks]
-1. [gulpfile.js end-tutorial example]
+1. [Installing Gulp](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#installing-gulp)
+1. [Adding the gulpfile.js]
+1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#creating-a-local-development-server)
+1. [Compiling and bundling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#compiling-and-bundling-code)
+1. [Minifying Code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#minifying-code)
+1. [Adding a banner](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#adding-a-banner)
+1. [Configuring build and default tasks](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#configuring-build-and-default-tasks)
+1. [gulpfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#gulpfilejs-end-tutorial-example)
 
 Following this tutorial will help you create a repository similar to my [Gulp project boilerplate](https://github.com/illusivesunrae/gulp-project-boilerplate/).
 
@@ -22,7 +21,7 @@ Before you do anything else, you will need to install Gulp. To do this, run the 
 npm install --save-dev gulp
 ```
 
-## Adding a configuration file
+## Adding the gulp.js file
 
 Gulp uses a `gulpfile.js` file in the project's root directory that automatically loads when you run the `gulp` command (though it does also allow the use of languages that require transpilation such as `gulpfile.ts` or `gulpfile.babel.js`). Unlike other build tools, Gulp does not use a configuration file, but is instead written in plain JS. You will need to `require` the tools and plugins you wish to use and export any functions you wish to call from the command line. We will start by requiring the tasks we want to use from Gulp.
 
