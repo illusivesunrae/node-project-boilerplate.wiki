@@ -338,6 +338,7 @@ We can now alias these tasks as `npm` scripts within our `package.json` file.
   },
 ```
 
+Now we can run `npm run start` to setup our local development server and watch our files, and use `npm run build` to build out our production-ready bundle.
 
 ***
 
