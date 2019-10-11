@@ -2,6 +2,7 @@
 
 This tutorial is intended to show how to incorporate the webpack build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
+1. [Getting started](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#getting-started)
 1. [Installing webpack](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#installing-webpack)
 1. [Adding a configuration file](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#adding-a-configuration-file)
 1. [Bundling code](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#bundling-code)
@@ -13,6 +14,10 @@ This tutorial is intended to show how to incorporate the webpack build tool with
 1. [webpack.config.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/webpack-Tutorial#webpackconfigjs-end-tutorial-example)
 
 Following this tutorial will help you create a repository similar to my [webpack project boilerplate](https://github.com/illusivesunrae/webpack-project-boilerplate/).
+
+## Getting started
+
+Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate#setup).
 
 ## Installing webpack
 
