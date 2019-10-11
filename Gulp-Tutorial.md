@@ -2,6 +2,7 @@
 
 This tutorial is intended to show how to incorporate the Gulp build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
+1. [Getting started](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#getting-started)
 1. [Installing Gulp](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#installing-gulp)
 1. [Adding the gulpfile.js](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#adding-the-gulpjs-file)
 1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#creating-a-local-development-server)
@@ -12,6 +13,10 @@ This tutorial is intended to show how to incorporate the Gulp build tool with th
 1. [gulpfile.js end-tutorial example](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#gulpfilejs-end-tutorial-example)
 
 Following this tutorial will help you create a repository similar to my [Gulp project boilerplate](https://github.com/illusivesunrae/gulp-project-boilerplate/).
+
+## Getting started
+
+Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate#setup).
 
 ## Installing Gulp
 
