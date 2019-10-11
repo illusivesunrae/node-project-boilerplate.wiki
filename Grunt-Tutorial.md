@@ -14,6 +14,10 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 
 Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
 
+## Getting Started
+
+Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate).
+
 ## Installing Grunt
 
 Before you do anything else, you will need to install Grunt. To do this, run the following in your terminal:
