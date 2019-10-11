@@ -2,6 +2,7 @@
 
 This tutorial is intended to show how to incorporate the Grunt build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
+1. [Getting started](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#getting-started)
 1. [Installing grunt](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#installing-grunt)
 1. [Adding a configuration file](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#adding-a-configuration-file)
 1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Grunt-Tutorial#creating-a-local-development-server)
@@ -14,7 +15,7 @@ This tutorial is intended to show how to incorporate the Grunt build tool with t
 
 Following this tutorial will help you create a repository similar to my [Grunt project boilerplate](https://github.com/illusivesunrae/grunt-project-boilerplate/).
 
-## Getting Started
+## Getting started
 
 Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate).
 
