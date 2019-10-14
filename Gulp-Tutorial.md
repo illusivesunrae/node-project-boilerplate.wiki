@@ -33,6 +33,12 @@ Below is the full list of packages we'll be using throughout this tutorial. Feel
 - [rollup](https://rollupjs.org/guide/en/#gulp)
 - [rollup-plugin-babel](https://www.npmjs.com/package/rollup-plugin-babel)
 
+To install all of them at once, simply run the following command in your terminal (while inside your project folder):
+
+```
+npm install --save-dev @babel/core @babel/preset-env browser-sync gulp gulp-header gulp-rename gulp-uglify rollup rollup-plugin-babel
+```
+
 ## Installing Gulp
 
 Before you do anything else, you will need to install Gulp. To do this, run the following in your terminal:
