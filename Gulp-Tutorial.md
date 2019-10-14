@@ -3,6 +3,7 @@
 This tutorial is intended to show how to incorporate the Gulp build tool with the [Node project boilerplate](https://github.com/illusivesunrae/node-project-boilerplate). This tutorial will cover:
 
 1. [Getting started](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#getting-started)
+1. [Tutorial packages](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#tutorial-packages)
 1. [Installing Gulp](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#installing-gulp)
 1. [Adding the gulpfile.js](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#adding-the-gulpjs-file)
 1. [Creating a local development server](https://github.com/illusivesunrae/node-project-boilerplate/wiki/Gulp-Tutorial#creating-a-local-development-server)
@@ -17,6 +18,20 @@ Following this tutorial will help you create a repository similar to my [Gulp pr
 ## Getting started
 
 Before beginning this tutorial, make sure you have installed the project repository locally, and followed the [basic setup instructions](https://github.com/illusivesunrae/node-project-boilerplate#setup).
+
+## Tutorial packages
+
+Below is the full list of packages we'll be using throughout this tutorial. Feel free to follow along and install them as they appear in the tutorial, or install them all at once.
+
+- [@babel/core](https://babeljs.io/)
+- [@babel/preset-env](https://babeljs.io/)
+- [browser-sync](https://www.browsersync.io/docs/gulp)
+- [gulp](https://gulpjs.com/docs/en/getting-started/quick-start)
+- [gulp-header](https://www.npmjs.com/package/gulp-header)
+- [gulp-rename](https://www.npmjs.com/package/gulp-rename)
+- [gulp-uglify](https://www.npmjs.com/package/gulp-uglify)
+- [rollup](https://rollupjs.org/guide/en/#gulp)
+- [rollup-plugin-babel](https://www.npmjs.com/package/rollup-plugin-babel)
 
 ## Installing Gulp
 
