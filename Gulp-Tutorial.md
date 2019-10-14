@@ -51,7 +51,7 @@ npm install --save-dev gulp
 
 Gulp uses a `gulpfile.js` file in the project's root directory that automatically loads when you run the `gulp` command (though it does also allow the use of languages that require transpilation such as `gulpfile.ts` or `gulpfile.babel.js`). Unlike other build tools, Gulp does not use a configuration file, but is instead written in plain JS. You will need to `require` the tools and plugins you wish to use and export any functions you wish to call from the command line. We will start by requiring the tasks we want to use from Gulp.
 
-```
+```js
 const { dest, series, src, watch } = require('gulp');
 ```
 
@@ -75,7 +75,7 @@ npm install --save-dev browser-sync
 
 Next, we must require `browser-sync` within our `gulpfile.js`. We do this by adding the following below our Gulp `require` statement:
 
-```
+```js
 const browserSync = require('browser-sync').create();
 ```
 
@@ -86,7 +86,7 @@ Now we will write a function to create a local server with `browser-sync`, and a
 * serve files from the `dist` folder
 * trigger the server to reload upon `.html` files changing (must be triggered by another function)
 
-```
+```js
 function reload(done) {
   browserSync.reload();
   done();
@@ -118,7 +118,7 @@ npm install --save-dev rollup rollup-plugin-babel @babel/core @babel/preset-env
 
 The `rollup.js` API `Babel` plugin are imported the same as the previous modules:
 
-```
+```js
 const babel = require('rollup-plugin-babel');
 const rollup = require('rollup');
 ```
@@ -127,7 +127,7 @@ const rollup = require('rollup');
 
 Below our `server` function, we will add a new `bundleJS` function:
 
-```
+```js
 function bundleJS() {
   return rollup.rollup({
     input: './src/index.js',
@@ -148,7 +148,7 @@ Here we are able to establish which files should be bundled, where they should b
 
 To configure `Babel` we will need to add a `.babelrc` file to our project. This will establish the standards we want `Babel` to use:
 
-```
+```jsonc
 {
   "presets": [
       [
@@ -162,7 +162,7 @@ To configure `Babel` we will need to add a `.babelrc` file to our project. This 
 
 Now we will update our `server` function to trigger our `bundleJS` task when changes are made to `.js` files in our `src` folder.
 
-```
+```js
 function server() {
   browserSync.init({
     server: {
@@ -188,7 +188,7 @@ npm install --save-dev gulp-uglify gulp-rename
 
 ### Import the plugins
 
-```
+```js
 const rename = require('gulp-rename');
 const uglify = require('gulp-uglify');
 ```
@@ -197,7 +197,7 @@ const uglify = require('gulp-uglify');
 
 We will write a function called `minifyJS` specifying which files we want to minify, the suffix to add to our filename, and the desired destination.
 
-```
+```js
 function minifyJS() {
   return src('./dist/main.js')
     .pipe(uglify())
@@ -220,7 +220,7 @@ npm install --save-dev gulp-header
 
 We will want to pull data from our `package.json` file. To do so, we will import it as well.
 
-```
+```js
 const banner = require('gulp-header');
 const pkg = require('./package.json');
 ```
@@ -229,7 +229,7 @@ const pkg = require('./package.json');
 
 Before we configure our banner function, we will create a template that pulls the package name and version from our `package.json` file.
 
-```
+```js
 const bannerTemplate = [`/*! 
 * ${pkg.name} - @version ${pkg.version}
 
@@ -242,7 +242,7 @@ const bannerTemplate = [`/*!
 
 Within our `bannerJS` function we will select all the `.js` files within our `dist` folder, add the banner template that we created, and output them back to `dist` folder after.
 
-```
+```js
 function bannerJS() {
   return src('./dist/*.js')
     .pipe(banner(bannerTemplate, { pkg: pkg }))
@@ -254,14 +254,14 @@ function bannerJS() {
 
 We are not currently referencing our `minifyJS` or `bannerJS` functions anywhere. We really only need to run these on production-ready code. We can create a new `task` to control our `build` process. Below the rest of our code, we can `export` a new `build` task.
 
-```
+```js
 exports.build = series(bundleJS, minifyJS, bannerJS);
 ```
 We use the Gulp `series` task to run our `bundleJS`, `minifyJS`, and `bannerJS` functions in order. We want to run our functions in this order to ensure that our code is properly bundled, minified, and then our banner is added to both our minified and non-minified `.js` files.
 
 We also want to create a `default` `export` to control trigger our `server` function.
 
-```
+```js
 exports.default = server;
 ```
 
@@ -269,7 +269,7 @@ exports.default = server;
 
 We can now alias these tasks as `npm` scripts within our `package.json` file.
 
-```
+```JSON
 "scripts": {
     "start": "gulp",
     "build": "gulp build"
@@ -284,7 +284,7 @@ Now we can run `npm run start` to setup our local development server and watch o
 
 Here's what our `gulpfile.js` looks like at the end of the tutorial:
 
-```
+```js
 const { dest, series, src, watch } = require('gulp');
 const babel = require('rollup-plugin-babel');
 const banner = require('gulp-header');
